@@ -1,0 +1,5 @@
+[
+    {"ItemPrototypeID":1,"ItemName":"Sword","Amount":1,"Cash":100},
+    {"ItemPrototypeID":5002,"ItemName":"Shield","Amount":1,"Cash":150},
+    {"ItemPrototypeID":5003,"ItemName":"Potion","Amount":5,"Cash":50}
+]

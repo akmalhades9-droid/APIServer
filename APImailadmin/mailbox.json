@@ -1,0 +1,27 @@
+[
+    {
+        "ID": "68c6d3cd580a3",
+        "PlayerID": "1",
+        "ItemID": "1001",
+        "Message": "test",
+        "Claimed": true,
+        "Date": "2025-09-14 22:40:13",
+        "ClaimedDate": "2025-09-14 23:03:40"
+    },
+    {
+        "ID": "68c6d9dd4752a",
+        "PlayerID": "1",
+        "ItemID": "1001",
+        "Message": "test",
+        "Claimed": false,
+        "Date": "2025-09-14 23:06:05"
+    },
+    {
+        "ID": "68c6dcad3b5c6",
+        "PlayerID": "2",
+        "ItemID": "1001",
+        "Message": "2",
+        "Claimed": false,
+        "Date": "2025-09-14 23:18:05"
+    }
+]

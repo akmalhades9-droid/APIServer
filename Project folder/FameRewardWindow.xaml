@@ -1,0 +1,200 @@
+﻿<Window x:Class="RYLWebshopApp.FameRewardWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="clr-namespace:RYLWebshopApp"
+        Title="Fame Achievement Rewards" Height="600" Width="820"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" AllowsTransparency="True"
+        Background="Transparent">
+
+    <Window.Resources>
+        <local:StatusToEnabledConverter x:Key="StatusToEnabledConverter"/>
+
+        <!-- Smooth Gradient Brushes -->
+        <LinearGradientBrush x:Key="WindowBackground" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Color="#FF141414" Offset="0.0"/>
+            <GradientStop Color="#FF1E0D0D" Offset="0.5"/>
+            <GradientStop Color="#FF0B0B0B" Offset="1.0"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush x:Key="ProgressBrush" StartPoint="0,0" EndPoint="1,0">
+            <GradientStop Color="#FFFF5555" Offset="0.0"/>
+            <GradientStop Color="#FFFF8888" Offset="1.0"/>
+        </LinearGradientBrush>
+
+        <DropShadowEffect x:Key="SoftGlow" Color="Black" BlurRadius="25" ShadowDepth="0" Opacity="0.7"/>
+
+        <!-- Smooth Button (uses Border in ControlTemplate for CornerRadius) -->
+        <Style TargetType="Button" x:Key="SmoothButton">
+            <Setter Property="Background" Value="#33FF4444"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="10,4"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderBrush" Value="#55FF4444"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#AAFF5555" BlurRadius="15" ShadowDepth="0"/>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd"
+                                CornerRadius="6"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#55FF6666"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#FFFF8888"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bd" Property="Background" Value="#FFFF2222"/>
+                                <Setter TargetName="bd" Property="BorderBrush" Value="#FFFF5555"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.5"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Close button style (based on SmoothButton but smaller/transparent) -->
+        <Style x:Key="CloseButtonStyle" TargetType="Button" BasedOn="{StaticResource SmoothButton}">
+            <Setter Property="Width" Value="35"/>
+            <Setter Property="Height" Value="35"/>
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#FFFF5555"/>
+            <Setter Property="FontSize" Value="16"/>
+        </Style>
+
+        <!-- Rounded Thumb template (Thumb doesn't have CornerRadius so we template a Border inside) -->
+        <ControlTemplate x:Key="RoundedThumbTemplate" TargetType="Thumb">
+            <Border Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="3"/>
+        </ControlTemplate>
+
+        <!-- Slim Smooth ScrollBar -->
+        <Style TargetType="ScrollBar" x:Key="SlimScrollBar">
+            <Setter Property="Width" Value="6"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ScrollBar">
+                        <Grid>
+                            <Track x:Name="PART_Track" IsDirectionReversed="true">
+                                <Track.DecreaseRepeatButton>
+                                    <!-- hide default buttons -->
+                                    <RepeatButton Command="ScrollBar.LineUpCommand" Background="Transparent" Height="0"/>
+                                </Track.DecreaseRepeatButton>
+
+                                <Track.Thumb>
+                                    <!-- Thumb uses its own template which contains a rounded Border -->
+                                    <Thumb Background="#55FF4444"
+                                           BorderBrush="#88FF8888"
+                                           BorderThickness="1"
+                                           Template="{StaticResource RoundedThumbTemplate}"/>
+                                </Track.Thumb>
+
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="ScrollBar.LineDownCommand" Background="Transparent" Height="0"/>
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Make the above ScrollBar style default for ScrollBar controls -->
+        <Style TargetType="{x:Type ScrollBar}" BasedOn="{StaticResource SlimScrollBar}"/>
+    </Window.Resources>
+
+    <!-- Main rounded window container -->
+    <Border CornerRadius="16" BorderThickness="1" BorderBrush="#33FFFFFF"
+            Background="{StaticResource WindowBackground}"
+            Effect="{StaticResource SoftGlow}">
+        <Grid Margin="20">
+            <!-- Close Button -->
+            <Button Content="✖" HorizontalAlignment="Right" VerticalAlignment="Top"
+                    Click="CloseButton_Click"
+                    Style="{StaticResource CloseButtonStyle}"/>
+
+            <!-- Title -->
+            <TextBlock Text="🏆 Fame Achievement Rewards" FontSize="26" FontWeight="Bold"
+                       HorizontalAlignment="Center" Margin="0,0,0,20"
+                       Foreground="#FFFF6666"/>
+
+            <!-- Fame Progress Bar -->
+            <StackPanel Orientation="Vertical" Margin="0,60,0,0">
+                <TextBlock Text="Your Fame Progress:" Foreground="#FFCCCCCC" FontWeight="SemiBold"/>
+                <ProgressBar x:Name="FameProgressBar" Height="25" Minimum="0" Maximum="1000000"
+                             Value="0" Foreground="{StaticResource ProgressBrush}"
+                             Background="#222" BorderBrush="#444" BorderThickness="1"
+                             Margin="0,5,0,10"/>
+                <TextBlock x:Name="FameProgressText" Text="0 / 1000000 Fame" Foreground="#FFFF8888"
+                           FontWeight="Bold" HorizontalAlignment="Right"/>
+            </StackPanel>
+
+            <!-- Reward List -->
+            <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,140,0,0" Background="Transparent" Padding="0">
+                <ItemsControl x:Name="RewardsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border CornerRadius="10" Margin="8" Padding="8"
+                                    BorderBrush="#22FF5555" BorderThickness="1"
+                                    Background="#22FFFFFF">
+                                <Border.Effect>
+                                    <DropShadowEffect Color="#FF222222" BlurRadius="10" ShadowDepth="2" Opacity="0.5"/>
+                                </Border.Effect>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="80"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="120"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Reward Icon -->
+                                    <Image Source="{Binding image}" Width="64" Height="64" Grid.Column="0"
+                                           Stretch="UniformToFill" ClipToBounds="True"/>
+
+                                    <!-- Reward Info -->
+                                    <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                                        <TextBlock Text="{Binding item_name}" FontWeight="Bold"
+                                                   Foreground="#FFFF6666" FontSize="16"/>
+                                        <TextBlock Text="{Binding fame_required, StringFormat='Fame Required: {0}'}"
+                                                   Foreground="#FFAAAAAA"/>
+                                        <TextBlock Text="{Binding rarity, StringFormat='Rarity: {0}'}"
+                                                   Foreground="#FF888888"/>
+                                    </StackPanel>
+
+                                    <!-- Claim Button -->
+                                    <Button Content="{Binding status}" Width="90" Height="35" Grid.Column="2"
+                                            Tag="{Binding item_id}" Click="ClaimReward_Click"
+                                            HorizontalAlignment="Center" VerticalAlignment="Center"
+                                            Style="{StaticResource SmoothButton}"
+                                            IsEnabled="{Binding status, Converter={StaticResource StatusToEnabledConverter}}"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</Window>

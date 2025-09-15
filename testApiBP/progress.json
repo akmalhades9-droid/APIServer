@@ -1,0 +1,134 @@
+{
+    "3244": {
+        "claimed_days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+        ],
+        "last_claim_date": "2025-09-15",
+        "progress_points": 145,
+        "season_reward_claimed": false
+    },
+    "113": {
+        "claimed_days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13
+        ],
+        "last_claim_date": "2025-09-13",
+        "progress_points": 110,
+        "season_reward_claimed": false
+    },
+    "10": {
+        "claimed_days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+        ],
+        "last_claim_date": "2025-09-14",
+        "progress_points": 125,
+        "season_reward_claimed": false
+    },
+    "110": {
+        "claimed_days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+        ],
+        "last_claim_date": "2025-09-14",
+        "progress_points": 125,
+        "season_reward_claimed": false
+    },
+    "19": {
+        "claimed_days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+        ],
+        "last_claim_date": "2025-09-14",
+        "progress_points": 125,
+        "season_reward_claimed": false
+    },
+    "2": {
+        "claimed_days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+        ],
+        "last_claim_date": "2025-09-13",
+        "progress_points": 125,
+        "season_reward_claimed": false
+    },
+    "1": {
+        "claimed_days": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+        ],
+        "last_claim_date": "2025-09-11",
+        "progress_points": 115,
+        "season_reward_claimed": false
+    }
+}

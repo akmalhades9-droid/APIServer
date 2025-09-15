@@ -1,0 +1,33 @@
+2025-09-14 21:56:14 POST Data:
+Array
+(
+    [UID] => 1
+    [MailID] => 68c6d3cd580a3
+    [CharCID] => Kabuto
+    [ItemID] => 1001
+)
+
+
+2025-09-14 21:56:14 Invalid request detected
+
+2025-09-14 22:03:14 POST Data:
+Array
+(
+    [UID] => 1
+    [MailID] => 68c6d3cd580a3
+    [CharCID] => Kabuto
+    [ItemID] => 1001
+)
+
+
+2025-09-14 23:03:40 POST Data:
+Array
+(
+    [UID] => 1
+    [MailID] => 68c6d3cd580a3
+    [CharCID] => Kabuto
+    [ItemID] => 1001
+)
+
+
+2025-09-14 23:03:40 Inserted item: UID=1, CharCID=552, ItemID=1001
